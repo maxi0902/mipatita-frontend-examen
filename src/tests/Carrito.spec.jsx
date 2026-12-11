@@ -9,7 +9,7 @@ describe('Componente Carrito', () => {
       { id: 1, nombre: 'Producto A', precio: 10000 },
       { id: 2, nombre: 'Producto B', precio: 5990 }
     ];
-    const onEliminarEspia = jasmine.createSpy('onEliminar');
+    const onEliminarEspia = jest.fn();
 
     const { container } = render(
       <Carrito carrito={carritoMock} mensaje="" onEliminar={onEliminarEspia} onVaciar={() => {}} />

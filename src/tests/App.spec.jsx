@@ -21,7 +21,7 @@ describe('App completa (flujo del usuario)', () => {
 
   beforeEach(() => {
     localStorage.clear(); // partimos siempre con el carrito vacio
-    spyOn(productosService, 'obtenerProductos').and.returnValue(Promise.resolve(productosMock));
+    jest.spyOn(productosService, 'obtenerProductos').mockResolvedValue(productosMock);
   });
 
   afterEach(() => {

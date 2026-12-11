@@ -28,7 +28,7 @@ describe('Componente ProductoCard', () => {
 
   it('#6 al hacer click en "Agregar al carrito" llama a onAgregar con el producto', () => {
     // MOCK de funcion: un "espia" que recuerda si lo llamaron y con que datos
-    const onAgregarEspia = jasmine.createSpy('onAgregar');
+    const onAgregarEspia = jest.fn();
 
     render(<ProductoCard producto={productoMock} mostrarBoton={true} onAgregar={onAgregarEspia} />);
 
