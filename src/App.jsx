@@ -5,11 +5,16 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/organisms/Navbar.jsx';
 import Footer from './components/organisms/Footer.jsx';
 
+// protege las paginas privadas segun la sesion y el rol
+import RutaProtegida from './components/RutaProtegida.jsx';
+
 // paginas
 import Inicio from './pages/Inicio.jsx';
 import Productos from './pages/Productos.jsx';
 import Nosotros from './pages/Nosotros.jsx';
 import Contacto from './pages/Contacto.jsx';
+import Login from './pages/Login.jsx';
+import AdminProductos from './pages/AdminProductos.jsx';
 
 // funciones con la logica del carrito
 import { agregarProducto, eliminarProducto, cargarCarrito, guardarCarrito } from './utils/carrito.js';
@@ -71,6 +76,16 @@ function App() {
             />
             <Route path="/nosotros" element={<Nosotros />} />
             <Route path="/contacto" element={<Contacto />} />
+            <Route path="/login" element={<Login />} />
+            {/* ruta privada: solo usuarios con rol ADMIN */}
+            <Route
+              path="/admin"
+              element={
+                <RutaProtegida rol="ADMIN">
+                  <AdminProductos />
+                </RutaProtegida>
+              }
+            />
           </Routes>
         </div>
       </main>
