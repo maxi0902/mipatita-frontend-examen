@@ -32,7 +32,7 @@ describe('Pagina Productos (con servicio simulado)', () => {
     // MOCK: reemplazamos el servicio real (que usa fetch y necesita servidor)
     // por uno falso que responde al tiro con nuestros productos de prueba.
     // Asi probamos SOLO el componente, sin depender de internet ni del JSON.
-    spyOn(productosService, 'obtenerProductos').and.returnValue(Promise.resolve(productosMock));
+    jest.spyOn(productosService, 'obtenerProductos').mockResolvedValue(productosMock);
   });
 
   it('#9 muestra los productos que entrega el servicio, cada uno en su seccion', async () => {
