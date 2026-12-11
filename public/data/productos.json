@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "nombre": "Purina Pro Plan Cachorros",
+    "categoria": "Comidas Secas",
+    "descripcion": "Fórmula rica en pollo y arroz. Ideal para un crecimiento fuerte.",
+    "precio": 22990,
+    "imagen": "/assets/Comida1.jpg",
+    "seccion": "cachorros",
+    "destacado": true
+  },
+  {
+    "id": 2,
+    "nombre": "Royal Canin Sensible",
+    "categoria": "Comidas Húmedas",
+    "descripcion": "Con vitaminas y prebióticos. Excelente para digestiones sensibles.",
+    "precio": 24990,
+    "imagen": "/assets/Comida2.jpg",
+    "seccion": "cachorros",
+    "destacado": true
+  },
+  {
+    "id": 3,
+    "nombre": "Purina Salmón (6 unidades)",
+    "categoria": "Comida Adultos",
+    "descripcion": "Elaborado con salmón real. Mantiene el pelaje brillante.",
+    "precio": 32990,
+    "imagen": "/assets/Comida3.jpg",
+    "seccion": "adultos",
+    "destacado": false
+  },
+  {
+    "id": 4,
+    "nombre": "Champion Dog Carnes (6)",
+    "categoria": "Comida Adultos",
+    "descripcion": "Mix de carnes premium con la energía para su rutina diaria.",
+    "precio": 58490,
+    "imagen": "/assets/Comida4.jpg",
+    "seccion": "adultos",
+    "destacado": true
+  },
+  {
+    "id": 5,
+    "nombre": "Bocados Rellenos (12)",
+    "categoria": "Snacks y Premios",
+    "descripcion": "Crujientes por fuera y suaves por dentro. Perfectos como premio.",
+    "precio": 42990,
+    "imagen": "/assets/Comida5.jpg",
+    "seccion": "adultos",
+    "destacado": false
+  }
+]

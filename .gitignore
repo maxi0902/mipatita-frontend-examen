@@ -1,0 +1,12 @@
+# dependencias (NO se suben ni van en el .zip)
+node_modules/
+
+# carpetas que se generan solas
+dist/
+coverage/
+
+# otros
+.vscode/*
+!.vscode/settings.json
+*.log
+.DS_Store

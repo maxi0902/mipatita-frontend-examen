@@ -1,0 +1,230 @@
+/* =====================================================
+   ESTILOS DE MIPATITA SHOP
+   Bootstrap hace la grilla y la parte responsiva.
+   Aca solo ponemos los colores y detalles de nuestra marca
+   (son los mismos colores de la version HTML).
+   ===================================================== */
+
+/* --- Colores de la marca --- */
+:root {
+    --verde: #2D5A27;
+    --verde-oscuro: #1e3a1a;
+    --amarillo: #E6A100;
+    --azul: #457B9D;
+    --gris-fondo: #f4f4f4;
+}
+
+/* --- Estilos generales --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--gris-fondo);
+    color: #333;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--verde);
+}
+
+/* --- Encabezado --- */
+.encabezado {
+    background-color: var(--verde);
+    color: #ffffff;
+}
+
+.encabezado h1 {
+    color: var(--amarillo);
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.encabezado p {
+    font-size: 1.2rem;
+}
+
+/* --- Menu de navegacion --- */
+.menu-principal {
+    background-color: var(--verde-oscuro);
+}
+
+.menu-principal .navbar-brand {
+    color: var(--amarillo);
+}
+
+.menu-principal .nav-link {
+    color: #ffffff;
+    font-weight: bold;
+    padding: 8px 18px;
+    margin: 2px 4px;
+    border-radius: 5px;
+}
+
+/* .active la pone NavLink en el link de la pagina actual */
+.menu-principal .nav-link:hover,
+.menu-principal .nav-link.active {
+    background-color: var(--amarillo);
+    color: #333;
+}
+
+.btn-carrito {
+    background-color: var(--amarillo);
+    color: #333;
+    font-weight: bold;
+}
+
+.btn-carrito:hover {
+    background-color: #ffffff;
+    color: #333;
+}
+
+/* --- Contenedor principal (la caja blanca) --- */
+.contenido-principal {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Botones con los colores de la marca --- */
+.btn-patita {
+    background-color: var(--verde);
+    color: #ffffff;
+    font-weight: bold;
+    border: none;
+}
+
+.btn-patita:hover,
+.btn-patita:focus {
+    background-color: var(--amarillo);
+    color: #333;
+}
+
+/* --- Inicio --- */
+.imagen-inicio {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+}
+
+/* --- Tarjetas de productos --- */
+.tarjeta-producto {
+    border: 1px solid #eaeaea;
+    border-radius: 10px;
+}
+
+.tarjeta-producto img {
+    height: 180px;
+    object-fit: contain; /* evita que las imagenes se deformen */
+    padding: 15px;
+}
+
+.categoria {
+    color: var(--azul);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.precio {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--amarillo);
+    margin: 10px 0;
+}
+
+.titulo-seccion {
+    border-bottom: 2px solid var(--azul);
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+}
+
+/* --- Carrito --- */
+.carrito {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+/* en pantallas grandes el carrito queda pegado arriba al bajar */
+.carrito.sticky-lg-top {
+    top: 20px;
+}
+
+.mensaje-carrito {
+    color: var(--verde);
+    font-weight: bold;
+}
+
+/* --- Nosotros --- */
+.tarjeta-integrante {
+    border-top: 4px solid var(--amarillo);
+}
+
+.icono-integrante {
+    font-size: 2.2rem;
+    margin-bottom: 4px;
+}
+
+.video-nosotros {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.video-nosotros h3 {
+    color: var(--azul);
+}
+
+.video-contenedor {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* --- Formulario de contacto --- */
+.formulario-contacto label {
+    font-weight: bold;
+    color: var(--verde);
+}
+
+.contador {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.mensaje-exito {
+    color: var(--verde);
+    font-weight: bold;
+    text-align: center;
+}
+
+/* --- Pie de pagina --- */
+.pie-pagina {
+    background-color: var(--verde);
+    color: #ffffff;
+}
+
+/* --- Responsividad extra (ademas de la grilla de Bootstrap) --- */
+/* en celulares achicamos el titulo y el relleno de la caja blanca */
+@media (max-width: 767.98px) {
+    .encabezado h1 {
+        font-size: 1.8rem;
+    }
+
+    .encabezado p {
+        font-size: 1rem;
+    }
+
+    .contenido-principal {
+        padding: 18px;
+    }
+
+    .menu-principal .nav-link {
+        margin: 4px 0;
+    }
+
+    .btn-carrito {
+        width: 100%;
+        margin: 8px 0;
+    }
+}
