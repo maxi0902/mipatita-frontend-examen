@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Alert, Button, Col, Form, Row } from 'react-bootstrap';
 import MensajeError from '../atoms/MensajeError.jsx';
 import { validarNombre, validarCorreo, validarMascota, validarMensaje } from '../../utils/validaciones.js';
 
@@ -78,60 +79,57 @@ function FormularioContacto() {
     }
   }
 
-  // si el campo tiene error le ponemos la clase is-invalid de Bootstrap (borde rojo)
-  function clasesCampo(error) {
-    if (error !== '') {
-      return 'form-control is-invalid';
-    }
-    return 'form-control';
-  }
-
+  // React-Bootstrap: Form.Group une la etiqueta con su campo (controlId = id del input)
+  // e isInvalid le pone la clase is-invalid de Bootstrap (borde rojo)
   return (
-    <form id="formularioContacto" className="formulario-contacto" onSubmit={enviarFormulario} noValidate>
-      <div className="row">
+    <Form id="formularioContacto" className="formulario-contacto" onSubmit={enviarFormulario} noValidate>
+      <Row>
         {/* en celular cada campo ocupa todo el ancho, desde tablet van lado a lado */}
-        <div className="col-12 col-md-6 mb-3">
-          <label htmlFor="nombre" className="form-label">Nombre:</label>
-          <input
-            type="text"
-            id="nombre"
-            className={clasesCampo(errores.nombre)}
-            maxLength={100}
-            placeholder="Escribe tu nombre"
-            autoComplete="name"
-            value={nombre}
-            onChange={cambiarNombre}
-          />
-          <MensajeError texto={errores.nombre} />
-        </div>
+        <Col xs={12} md={6} className="mb-3">
+          <Form.Group controlId="nombre">
+            <Form.Label>Nombre:</Form.Label>
+            <Form.Control
+              type="text"
+              maxLength={100}
+              placeholder="Escribe tu nombre"
+              autoComplete="name"
+              value={nombre}
+              onChange={cambiarNombre}
+              isInvalid={errores.nombre !== ''}
+            />
+            <MensajeError texto={errores.nombre} />
+          </Form.Group>
+        </Col>
 
-        <div className="col-12 col-md-6 mb-3">
-          <label htmlFor="correo" className="form-label">Correo:</label>
-          <input
-            type="email"
-            id="correo"
-            className={clasesCampo(errores.correo)}
-            maxLength={100}
-            placeholder="ejemplo@duoc.cl"
-            autoComplete="email"
-            value={correo}
-            onChange={cambiarCorreo}
-          />
-          <MensajeError texto={errores.correo} />
-        </div>
-      </div>
+        <Col xs={12} md={6} className="mb-3">
+          <Form.Group controlId="correo">
+            <Form.Label>Correo:</Form.Label>
+            <Form.Control
+              type="email"
+              maxLength={100}
+              placeholder="ejemplo@duoc.cl"
+              autoComplete="email"
+              value={correo}
+              onChange={cambiarCorreo}
+              isInvalid={errores.correo !== ''}
+            />
+            <MensajeError texto={errores.correo} />
+          </Form.Group>
+        </Col>
+      </Row>
 
-      <div className="mb-3">
-        <label htmlFor="mascota" className="form-label">Tipo de mascota:</label>
-        <input
+      <Form.Group className="mb-3" controlId="mascota">
+        <Form.Label>Tipo de mascota:</Form.Label>
+        <Form.Control
           type="text"
-          id="mascota"
-          className={clasesCampo(errores.mascota)}
           list="listaMascotas"
+          autoComplete="off"
           placeholder="Selecciona o escribe una mascota"
           value={mascota}
           onChange={cambiarMascota}
+          isInvalid={errores.mascota !== ''}
         />
+        {/* datalist: sugerencias mientras se escribe */}
         <datalist id="listaMascotas">
           <option value="Perro" />
           <option value="Gato" />
@@ -139,31 +137,32 @@ function FormularioContacto() {
           <option value="Hurón" />
         </datalist>
         <MensajeError texto={errores.mascota} />
-      </div>
+      </Form.Group>
 
-      <div className="mb-3">
-        <label htmlFor="mensaje" className="form-label">Mensaje:</label>
-        <textarea
-          id="mensaje"
-          className={clasesCampo(errores.mensaje)}
+      <Form.Group className="mb-3" controlId="mensaje">
+        <Form.Label>Mensaje:</Form.Label>
+        <Form.Control
+          as="textarea"
           rows={5}
           maxLength={500}
+          autoComplete="off"
           placeholder="Escribe tu consulta aquí"
           value={mensaje}
           onChange={cambiarMensaje}
-        ></textarea>
+          isInvalid={errores.mensaje !== ''}
+        />
         <small className="contador" id="contadorMensaje">{mensaje.length}/500 caracteres</small>
         <MensajeError texto={errores.mensaje} />
-      </div>
+      </Form.Group>
 
-      <button type="submit" className="btn btn-patita w-100">
+      <Button type="submit" variant="patita" className="w-100">
         Enviar Mensaje
-      </button>
+      </Button>
 
       {mensajeExito !== '' && (
-        <p className="mensaje-exito mt-3 mb-0" role="status">{mensajeExito}</p>
+        <Alert variant="success" className="mt-3 mb-0">{mensajeExito}</Alert>
       )}
-    </form>
+    </Form>
   );
 }
 
