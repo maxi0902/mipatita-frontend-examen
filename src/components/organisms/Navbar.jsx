@@ -1,25 +1,27 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Button, Container, Nav, Navbar as BarraBootstrap } from 'react-bootstrap';
+import { useAuth } from '../../context/AuthContext.jsx';
 
-// ORGANISMO: encabezado + menu de navegacion
-// props:
-//   - cantidadCarrito: numero de productos que hay en el carrito
+// =====================================================
+// Navbar con React-Bootstrap
+// - En celulares el menú se esconde detrás del botón hamburguesa (expand="md")
+// - Muestra "Iniciar sesión" o el nombre del usuario y "Cerrar sesión"
+// - El link "Administrar" solo aparece si el usuario es ADMIN
+// =====================================================
 function Navbar({ cantidadCarrito }) {
-  // estado para abrir y cerrar el menu en celulares (boton hamburguesa)
   const [menuAbierto, setMenuAbierto] = useState(false);
-
-  function cambiarMenu() {
-    setMenuAbierto(!menuAbierto);
-  }
+  const { usuario, cerrarSesion } = useAuth();
+  const navegar = useNavigate();
 
   function cerrarMenu() {
     setMenuAbierto(false);
   }
 
-  // si el menu esta abierto le agregamos la clase "show" de Bootstrap
-  let clasesMenu = 'collapse navbar-collapse';
-  if (menuAbierto === true) {
-    clasesMenu = 'collapse navbar-collapse show';
+  function salir() {
+    cerrarSesion();
+    cerrarMenu();
+    navegar('/');
   }
 
   return (
@@ -29,47 +31,49 @@ function Navbar({ cantidadCarrito }) {
         <p className="mb-0">Artículos para Mascotas 🐾</p>
       </div>
 
-      {/* navbar-expand-md: desde tablet (768px) el menu se ve completo,
-          en celulares se esconde detras del boton hamburguesa */}
-      <nav className="navbar navbar-expand-md navbar-dark menu-principal">
-        <div className="container">
-          <Link className="navbar-brand fw-bold" to="/" onClick={cerrarMenu}>
+      <BarraBootstrap
+        expand="md"
+        variant="dark"
+        className="menu-principal"
+        expanded={menuAbierto}
+        onToggle={setMenuAbierto}
+      >
+        <Container>
+          <BarraBootstrap.Brand as={Link} to="/" className="fw-bold" onClick={cerrarMenu}>
             🐾 MiPatita
-          </Link>
+          </BarraBootstrap.Brand>
+          <BarraBootstrap.Toggle aria-controls="menu-principal" aria-label="Abrir menú" />
 
-          <button
-            className="navbar-toggler"
-            type="button"
-            onClick={cambiarMenu}
-            aria-label="Abrir menú"
-            aria-expanded={menuAbierto}
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
+          <BarraBootstrap.Collapse id="menu-principal">
+            <Nav className="mx-auto">
+              <Nav.Link as={NavLink} to="/" end onClick={cerrarMenu}>Inicio</Nav.Link>
+              <Nav.Link as={NavLink} to="/productos" onClick={cerrarMenu}>Productos</Nav.Link>
+              <Nav.Link as={NavLink} to="/nosotros" onClick={cerrarMenu}>Nosotros</Nav.Link>
+              <Nav.Link as={NavLink} to="/contacto" onClick={cerrarMenu}>Contáctanos</Nav.Link>
+              {usuario !== null && usuario.rol === 'ADMIN' && (
+                <Nav.Link as={NavLink} to="/admin" onClick={cerrarMenu}>Administrar</Nav.Link>
+              )}
+            </Nav>
 
-          <div className={clasesMenu}>
-            {/* NavLink le pone la clase "active" al link de la pagina actual */}
-            <ul className="navbar-nav mx-auto">
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/" end onClick={cerrarMenu}>Inicio</NavLink>
-              </li>
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/productos" onClick={cerrarMenu}>Productos</NavLink>
-              </li>
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/nosotros" onClick={cerrarMenu}>Nosotros</NavLink>
-              </li>
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/contacto" onClick={cerrarMenu}>Contáctanos</NavLink>
-              </li>
-            </ul>
+            <div className="d-flex flex-wrap align-items-center gap-2">
+              <Link to="/productos" className="btn btn-carrito" onClick={cerrarMenu}>
+                🛒 Carrito <span className="badge bg-light text-dark" id="contadorNavbar">{cantidadCarrito}</span>
+              </Link>
 
-            <Link to="/productos" className="btn btn-carrito" onClick={cerrarMenu}>
-              🛒 Carrito <span className="badge bg-light text-dark" id="contadorNavbar">{cantidadCarrito}</span>
-            </Link>
-          </div>
-        </div>
-      </nav>
+              {usuario !== null ? (
+                <>
+                  <span className="text-white small">Hola, {usuario.nombre}</span>
+                  <Button variant="outline-light" size="sm" onClick={salir}>Cerrar sesión</Button>
+                </>
+              ) : (
+                <Link to="/login" className="btn btn-outline-light btn-sm" onClick={cerrarMenu}>
+                  Iniciar sesión
+                </Link>
+              )}
+            </div>
+          </BarraBootstrap.Collapse>
+        </Container>
+      </BarraBootstrap>
     </header>
   );
 }
